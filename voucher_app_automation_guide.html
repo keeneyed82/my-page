@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>골목사장 알림 자동화 & 채널별 카피 가이드</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --primary: #4CBA2A;
+      --primary-dark: #2C8A1D;
+      --primary-light: #EEF8EB;
+      --bg-color: #F7F9FA;
+      --card-bg: #FFFFFF;
+      --text-main: #1E293B;
+      --text-sub: #64748B;
+      --border-color: #E2E8F0;
+      --kakao-yellow: #FEE500;
+      --kakao-text: #191919;
+      --kakao-bg: #BACEE0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: white;
+      padding: 36px 40px;
+      border-radius: 16px;
+      margin-bottom: 28px;
+      box-shadow: 0 10px 25px -5px rgba(44, 138, 29, 0.25);
+    }
+
+    header .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      letter-spacing: 0.5px;
+    }
+
+    header h1 {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      letter-spacing: -0.5px;
+    }
+
+    header p {
+      font-size: 15px;
+      opacity: 0.92;
+      max-width: 760px;
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .nav-tab {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      color: var(--text-sub);
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-tab:hover {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    .nav-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: white;
+      box-shadow: 0 4px 12px rgba(76, 186, 42, 0.25);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .section-card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 28px;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.03);
+    }
+
+    .section-header {
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid var(--bg-color);
+    }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .section-title .num-badge {
+      background: var(--primary);
+      color: white;
+      padding: 2px 10px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .section-desc {
+      font-size: 14.5px;
+      color: var(--text-sub);
+    }
+
+    /* Table Styles */
+    .table-wrapper {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 14.5px;
+    }
+
+    thead th {
+      background-color: #F8FAFC;
+      color: var(--text-sub);
+      font-weight: 600;
+      padding: 14px 16px;
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 16px;
+      border-bottom: 1px solid var(--border-color);
+      vertical-align: top;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background-color: #FAFCFB;
+    }
+
+    .time-badge {
+      display: inline-block;
+      background: #1E293B;
+      color: white;
+      font-weight: 700;
+      font-size: 12.5px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-top: 4px;
+    }
+
+    .channel-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .channel-push {
+      background: #EFF6FF;
+      color: #1D4ED8;
+    }
+
+    .channel-kakao {
+      background: #FEF9C3;
+      color: #854D0E;
+    }
+
+    .point-tag {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 600;
+      font-size: 13px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 4px;
+    }
+
+    .point-sub {
+      display: block;
+      font-size: 12.5px;
+      color: var(--text-sub);
+    }
+
+    .msg-title {
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .msg-body {
+      color: #334155;
+    }
+
+    /* UI Cards Grid (Section 2) */
+    .ui-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .ui-mockup-card {
+      background: #F8FAFC;
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .ui-type-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--primary-dark);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .bottom-sheet-preview {
+      background: white;
+      border-radius: 16px;
+      padding: 24px 20px 20px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08);
+      border: 1px solid #E2E8F0;
+      text-align: center;
+      position: relative;
+    }
+
+    .sheet-handle {
+      width: 36px;
+      height: 4px;
+      background: #CBD5E1;
+      border-radius: 2px;
+      margin: 0 auto 16px;
+    }
+
+    .ui-headline {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .ui-subtext {
+      font-size: 13.5px;
+      color: var(--text-sub);
+      margin-bottom: 18px;
+      word-break: keep-all;
+    }
+
+    .ui-cta-btn {
+      display: block;
+      width: 100%;
+      background: var(--primary);
+      color: white;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+    }
+
+    .ui-sub-btn {
+      display: block;
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: #94A3B8;
+      text-decoration: underline;
+    }
+
+    /* Kakao Alimtalk Grid (Section 3) */
+    .kakao-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 24px;
+    }
+
+    .kakao-wrapper {
+      background: var(--kakao-bg);
+      padding: 20px;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .kakao-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .kakao-header {
+      background: var(--kakao-yellow);
+      color: var(--kakao-text);
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .kakao-badge {
+      background: rgba(0,0,0,0.08);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 11px;
+    }
+
+    .kakao-highlight {
+      padding: 16px 16px 12px;
+      border-bottom: 1px solid #F1F5F9;
+    }
+
+    .kakao-highlight-sub {
+      font-size: 12px;
+      color: #64748B;
+      margin-bottom: 2px;
+    }
+
+    .kakao-highlight-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #0F172A;
+    }
+
+    .kakao-body {
+      padding: 16px;
+      font-size: 13.5px;
+      color: #334155;
+      white-space: pre-line;
+      line-height: 1.55;
+    }
+
+    .var-tag {
+      background: #FEF3C7;
+      color: #B45309;
+      font-weight: 600;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-family: monospace;
+      font-size: 12.5px;
+    }
+
+    .kakao-btn-area {
+      padding: 0 16px 16px;
+    }
+
+    .kakao-action-btn {
+      width: 100%;
+      background: #F1F5F9;
+      border: 1px solid #E2E8F0;
+      color: #1E293B;
+      font-weight: 600;
+      font-size: 13.5px;
+      padding: 10px;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    /* Copy Button */
+    .copy-btn {
+      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      background: #F1F5F9;
+      border: 1px solid #CBD5E1;
+      color: #475569;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .copy-btn:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: white;
+    }
+
+    .copy-btn.copied {
+      background: var(--primary-dark);
+      border-color: var(--primary-dark);
+      color: white;
+    }
+
+    .kakao-wrapper .copy-btn {
+      background: white;
+      width: 100%;
+      margin-top: 12px;
+      padding: 8px;
+    }
+
+    /* Checklist Box */
+    .tips-box {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 28px 32px;
+      border: 1px solid var(--border-color);
+      border-left: 5px solid var(--primary);
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.03);
+      margin-top: 28px;
+    }
+
+    .tips-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .tips-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tips-list li {
+      position: relative;
+      padding-left: 20px;
+      font-size: 14.5px;
+      color: #334155;
+    }
+
+    .tips-list li::before {
+      content: "•";
+      color: var(--primary);
+      font-weight: bold;
+      font-size: 18px;
+      position: absolute;
+      left: 0;
+      top: -2px;
+    }
+
+    @media (max-width: 768px) {
+      header { padding: 28px 24px; }
+      .section-card { padding: 20px; }
+      thead { display: none; }
+      tbody tr {
+        display: block;
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        margin-bottom: 16px;
+        padding: 12px;
+      }
+      tbody td {
+        display: block;
+        width: 100% !important;
+        padding: 6px 8px;
+        border-bottom: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <span class="badge">CRM &amp; UI COPY PACKAGE</span>
+      <h1>바우처 교환 플랫폼 알림 자동화 &amp; 채널별 카피 가이드</h1>
+      <p>시점별 자동화 시나리오(H+1 ~ D+30), 모바일 인앱 팝업·바텀시트 UI 카피, 카카오 알림톡 심사 통과용 템플릿 규격을 한눈에 확인하고 복사할 수 있습니다.</p>
+    </header>
+
+    <!-- 탭 네비게이션 -->
+    <div class="nav-tabs">
+      <button class="nav-tab active" onclick="switchTab('all', this)">전체 보기</button>
+      <button class="nav-tab" onclick="switchTab('sec1', this)">1. 시점별 자동화 시나리오</button>
+      <button class="nav-tab" onclick="switchTab('sec2', this)">2. 인앱 팝업·바텀시트 UI</button>
+      <button class="nav-tab" onclick="switchTab('sec3', this)">3. 카카오 알림톡 템플릿</button>
+    </div>
+
+    <!-- 섹션 1: 발송 시점별 자동화 시나리오 -->
+    <div id="sec1" class="tab-panel active">
+      <section class="section-card">
+        <div class="section-header">
+          <h2 class="section-title"><span class="num-badge">1-A</span> 가입 후 사업자 정보 미입력자 (온보딩 완료 유도)</h2>
+          <p class="section-desc">이탈 타이밍과 심리적 거리에 맞춰 소구점을 점진적으로 전환하는 단계별 발송 설계입니다.</p>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 130px;">발송 시점</th>
+                <th style="width: 115px;">권장 채널</th>
+                <th style="width: 185px;">핵심 전략 (소구점)</th>
+                <th>발송 문구 (제목 / 본문)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>가입 후 1시간</strong><br><span class="time-badge">H+1</span></td>
+                <td><span class="channel-pill channel-push">앱 푸시</span></td>
+                <td>
+                  <span class="point-tag">기억 환기 &amp; 초간편</span>
+                  <span class="point-sub">가입 직후 흐름 유지</span>
+                </td>
+                <td class="copy-target">
+                  <span class="msg-title">사장님, 회원가입이 90% 완료되었어요!</span>
+                  <span class="msg-body">딱 1분만 투자해 사업자 번호를 입력하시면 바로 다른 가게와 바우처를 교환할 수 있습니다.</span>
+                  <br><button class="copy-btn" onclick="copyTableText(this)">문구 복사</button>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>1일 경과</strong><br><span class="time-badge">D+1</span></td>
+                <td><span class="channel-pill channel-kakao">카카오 알림톡</span></td>
+                <td>
+                  <span class="point-tag">혜택 미수령 손실</span>
+                  <span class="point-sub">주변 매장 수요 어필</span>
+                </td>
+                <td class="copy-target">
+                  <span class="msg-title">[미완료] 우리 동네 사장님들이 바우처 교환을 기다리고 있어요</span>
+                  <span class="msg-body">사업자 인증이 완료되지 않아 교환 제안을 받지 못하고 있어요. 지금 정보를 입력하고 주변 매장들과 현금 없는 거래를 시작해 보세요.</span>
+                  <br><button class="copy-btn" onclick="copyTableText(this)">문구 복사</button>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>3일 경과</strong><br><span class="time-badge">D+3</span></td>
+                <td><span class="channel-pill channel-push">앱 푸시</span></td>
+                <td>
+                  <span class="point-tag">실리 &amp; 홍보 효과</span>
+                  <span class="point-sub">매장 노출 이득 제시</span>
+                </td>
+                <td class="copy-target">
+                  <span class="msg-title">우리 가게 홍보와 비용 절감, 사업자 등록 한 번으로 시작하세요</span>
+                  <span class="msg-body">사업자 정보를 등록하시면 주변 제휴 매장에 우리 가게가 노출됩니다. 지금 완료하고 첫 번째 교환 혜택을 경험해 보세요.</span>
+                  <br><button class="copy-btn" onclick="copyTableText(this)">문구 복사</button>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>7일 경과</strong><br><span class="time-badge">D+7</span></td>
+                <td><span class="channel-pill channel-kakao">카카오 알림톡</span></td>
+                <td>
+                  <span class="point-tag">신뢰/안전 &amp; 리마인드</span>
+                  <span class="point-sub">허들 해소 및 휴면 방지</span>
+                </td>
+                <td class="copy-target">
+                  <span class="msg-title">검증된 동네 사장님들과의 안전한 바우처 교환, 마지막 단계만 남았어요</span>
+                  <span class="msg-body">실제 사업자 확인을 거쳐야 안심하고 상호 교환할 수 있습니다. 지금 간편 인증을 마치고 우리 동네 상권 혜택을 챙겨보세요.</span>
+                  <br><button class="copy-btn" onclick="copyTableText(this)">문구 복사</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section-card">
+        <div class="section-header">
+          <h2 class="section-title"><span class="num-badge">1-B</span> 바우처 교환·사용 후 경과자 (재교환 및 리텐션 유도)</h2>
+          <p class="section-desc">긍정적 교환 경험을 단골 관계와 반복 거래로 확장하는 리텐션 시나리오입니다.</p>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 145px;">발송 시점</th>
+                <th style="width: 115px;">권장 채널</th>
+                <th style="width: 185px;">핵심 전략 (소구점)</th>
+                <th>발송 문구 (제목 / 본문)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>사용 완료 후 3일</strong><br><span class="time-badge">D+3</span></td>
+                <td><span class="channel-pill channel-push">앱 푸시</span></td>
+                <td>
+                  <span class="point-tag">연쇄 교환 &amp; 단골화</span>
+                  <span class="point-sub">긍정 경험 이어가기</span>
+                </td>
+                <td class="copy-target">
+                  <span class="msg-title">지난번 교환 만족스러우셨나요? 한 번 더 혜택을 나눠보세요</span>
+                  <span class="msg-body">만족스러웠던 이전 교환, 단골 파트너로 이어가 보세요. 바우처를 다시 교환하고 필요한 물품·서비스를 현금 대신 해결하세요.</span>
+                  <br><button class="copy-btn" onclick="copyTableText(this)">문구 복사</button>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>교환 후 7일 미사용</strong><br><span class="time-badge">D+7</span></td>
+                <td><span class="channel-pill channel-kakao">카카오 알림톡</span></td>
+                <td>
+                  <span class="point-tag">보유 바우처 사용</span>
+                  <span class="point-sub">손실 회피 &amp; 유효기간</span>
+                </td>
+                <td class="copy-target">
+                  <span class="msg-title">사장님, 교환해 두신 바우처가 사용을 기다리고 있어요!</span>
+                  <span class="msg-body">아직 사용하지 않은 보유 바우처가 있습니다. 교환한 가게에서 바우처를 사용해 보세요.</span>
+                  <br><button class="copy-btn" onclick="copyTableText(this)">문구 복사</button>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>마지막 활동 후 14일</strong><br><span class="time-badge">D+14</span></td>
+                <td><span class="channel-pill channel-push">앱 푸시</span></td>
+                <td>
+                  <span class="point-tag">신규 매칭 &amp; 확장</span>
+                  <span class="point-sub">새로운 기회 제시</span>
+                </td>
+                <td class="copy-target">
+                  <span class="msg-title">사장님 가게와 딱 맞는 새로운 교환 매장이 합류했어요!</span>
+                  <span class="msg-body">우리 동네에 새로운 가게들이 등록되었어요. 바우처 교환할 수 있는 주변 매장을 확인해 보세요.</span>
+                  <br><button class="copy-btn" onclick="copyTableText(this)">문구 복사</button>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>마지막 활동 후 30일</strong><br><span class="time-badge">D+30</span></td>
+                <td><span class="channel-pill channel-kakao">카카오 알림톡</span></td>
+                <td>
+                  <span class="point-tag">비용 절감 리마인드</span>
+                  <span class="point-sub">월간 정산/지출 타이밍</span>
+                </td>
+                <td class="copy-target">
+                  <span class="msg-title">이번 달 매장 운영비, 현금 대신 바우처로 아껴보세요</span>
+                  <span class="msg-body">지난번 바우처 교환으로 아끼신 비용, 기억하시죠? 오랜만에 접속해 우리 동네 사장님들과 새로운 바우처 교환을 시작해 보세요.</span>
+                  <br><button class="copy-btn" onclick="copyTableText(this)">문구 복사</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- 섹션 2: 인앱 팝업·바텀시트용 초단문 UI 카피 -->
+    <div id="sec2" class="tab-panel active">
+      <section class="section-card">
+        <div class="section-header">
+          <h2 class="section-title"><span class="num-badge">2-A</span> 사업자 정보 미입력자 대상 (앱 진입 시 바텀시트 UI)</h2>
+          <p class="section-desc">모바일 화면 규격에 맞춰 <strong>헤드라인(15자 내외) + 서브 텍스트(35자 내외) + CTA 버튼</strong>으로 압축한 시안입니다.</p>
+        </div>
+        <div class="ui-grid">
+          <!-- UI 1 -->
+          <div class="ui-mockup-card">
+            <div class="ui-type-label"><span>유형 1. 속도·간편성 강조형</span><span>바텀시트</span></div>
+            <div class="bottom-sheet-preview">
+              <div class="sheet-handle"></div>
+              <div class="ui-headline">딱 1분이면 바우처 교환 시작!</div>
+              <div class="ui-subtext">사업자 번호만 입력하면 주변 매장과 바로 교환할 수 있어요.</div>
+              <div class="ui-cta-btn">1분 만에 사업자 등록하기</div>
+              <div class="ui-sub-btn">나중에 하기</div>
+            </div>
+            <button class="copy-btn" style="width:100%;" onclick="copyUICard(this)">UI 카피 복사</button>
+          </div>
+
+          <!-- UI 2 -->
+          <div class="ui-mockup-card">
+            <div class="ui-type-label"><span>유형 2. 기회·손실 강조형</span><span>바텀시트</span></div>
+            <div class="bottom-sheet-preview">
+              <div class="sheet-handle"></div>
+              <div class="ui-headline">동네 사장님들이 기다리고 있어요</div>
+              <div class="ui-subtext">사업자 인증을 마쳐야 교환 제안을 주고받을 수 있습니다.</div>
+              <div class="ui-cta-btn">지금 인증하고 가게 둘러보기</div>
+              <div class="ui-sub-btn">오늘 하루 보지 않기</div>
+            </div>
+            <button class="copy-btn" style="width:100%;" onclick="copyUICard(this)">UI 카피 복사</button>
+          </div>
+
+          <!-- UI 3 -->
+          <div class="ui-mockup-card">
+            <div class="ui-type-label"><span>유형 3. 진행률 직관형</span><span>바텀시트</span></div>
+            <div class="bottom-sheet-preview">
+              <div class="sheet-handle"></div>
+              <div class="ui-headline">가입 완료까지 단 한 걸음 남았어요</div>
+              <div class="ui-subtext">마지막 사업자 정보 입력 후 바우처를 교환해 보세요.</div>
+              <div class="ui-cta-btn">사업자 정보 입력 완료하기</div>
+              <div class="ui-sub-btn">닫기</div>
+            </div>
+            <button class="copy-btn" style="width:100%;" onclick="copyUICard(this)">UI 카피 복사</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-card">
+        <div class="section-header">
+          <h2 class="section-title"><span class="num-badge">2-B</span> 바우처 교환·사용 후 경과자 대상 (홈 화면 인앱 팝업 UI)</h2>
+          <p class="section-desc">앱 홈 진입 시 보유 바우처 소진 및 신규 매칭 탐색을 즉각 유도하는 팝업 카피입니다.</p>
+        </div>
+        <div class="ui-grid">
+          <!-- UI 4 -->
+          <div class="ui-mockup-card">
+            <div class="ui-type-label"><span>유형 1. 보유 바우처 사용 유도형</span><span>인앱 팝업</span></div>
+            <div class="bottom-sheet-preview">
+              <div class="ui-headline">잠자고 있는 바우처를 써보세요!</div>
+              <div class="ui-subtext">교환해 두신 바우처가 사용을 기다리고 있어요.</div>
+              <div class="ui-cta-btn">내 보유 바우처 확인하기</div>
+              <div class="ui-sub-btn">오늘 하루 보지 않기</div>
+            </div>
+            <button class="copy-btn" style="width:100%;" onclick="copyUICard(this)">UI 카피 복사</button>
+          </div>
+
+          <!-- UI 5 -->
+          <div class="ui-mockup-card">
+            <div class="ui-type-label"><span>유형 2. 신규 매장 매칭 유도형</span><span>인앱 팝업</span></div>
+            <div class="bottom-sheet-preview">
+              <div class="ui-headline">우리 동네 새 매장이 합류했어요</div>
+              <div class="ui-subtext">바우처를 교환할 수 있는 새로운 가게를 확인해 보세요.</div>
+              <div class="ui-cta-btn">바우처 교환 하러 가기</div>
+              <div class="ui-sub-btn">닫기</div>
+            </div>
+            <button class="copy-btn" style="width:100%;" onclick="copyUICard(this)">UI 카피 복사</button>
+          </div>
+
+          <!-- UI 6 -->
+          <div class="ui-mockup-card">
+            <div class="ui-type-label"><span>유형 3. 재등록·비용 절감 유도형</span><span>인앱 팝업</span></div>
+            <div class="bottom-sheet-preview">
+              <div class="ui-headline">이번 주 필요한 지출, 바우처로 해결!</div>
+              <div class="ui-subtext">현금 대신 교환한 바우처로 주변 혜택을 챙겨보세요.</div>
+              <div class="ui-cta-btn">바우처 교환 하러 가기</div>
+              <div class="ui-sub-btn">닫기</div>
+            </div>
+            <button class="copy-btn" style="width:100%;" onclick="copyUICard(this)">UI 카피 복사</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 섹션 3: 카카오 알림톡 심사 통과용 템플릿 규격 -->
+    <div id="sec3" class="tab-panel active">
+      <section class="section-card">
+        <div class="section-header">
+          <h2 class="section-title"><span class="num-badge">3</span> 카카오 비즈메시지(알림톡) 심사 통과용 템플릿 규격</h2>
+          <p class="section-desc">광고성 반려를 피하기 위해 <strong>상태 안내 · 보유 자산 안내 · 알림 설정 기반 정보 안내</strong> 형식으로 설계한 변수 포함 템플릿입니다.</p>
+        </div>
+
+        <div class="kakao-grid">
+          <!-- 템플릿 1 -->
+          <div class="kakao-wrapper">
+            <div class="kakao-card">
+              <div class="kakao-header">
+                <span>알림톡 도착</span>
+                <span class="kakao-badge">강조표기형</span>
+              </div>
+              <div class="kakao-highlight">
+                <div class="kakao-highlight-sub">회원가입 상태 안내</div>
+                <div class="kakao-highlight-title">사업자 인증 미완료 안내</div>
+              </div>
+              <div class="kakao-body">안녕하세요, <span class="var-tag">#{사장님성함}</span>님.
+회원가입 후 사업자 정보 입력이 완료되지 않아 서비스 이용 상태를 안내해 드립니다.
+
+■ 현재 상태: 사업자 정보 미등록 (교환 기능 제한)
+■ 안내 사항: 실제 사업자 확인이 완료된 회원에 한해 상호 바우처 교환 신청이 가능합니다.
+
+아래 버튼을 통해 사업자 정보를 입력하시면 정상적으로 서비스를 이용하실 수 있습니다.
+
+※ 본 메시지는 회원가입 후 필수 정보 미입력 회원에게 발송되는 안내 메시지입니다.</div>
+              <div class="kakao-btn-area">
+                <div class="kakao-action-btn">사업자 정보 입력하기</div>
+              </div>
+            </div>
+            <button class="copy-btn" onclick="copyKakaoCard(this)">템플릿 본문 복사</button>
+          </div>
+
+          <!-- 템플릿 2 -->
+          <div class="kakao-wrapper">
+            <div class="kakao-card">
+              <div class="kakao-header">
+                <span>알림톡 도착</span>
+                <span class="kakao-badge">강조표기형</span>
+              </div>
+              <div class="kakao-highlight">
+                <div class="kakao-highlight-sub">보유 자산 이용 안내</div>
+                <div class="kakao-highlight-title">보유 바우처 이용 안내</div>
+              </div>
+              <div class="kakao-body">안녕하세요, <span class="var-tag">#{매장명}</span> 사장님.
+교환 완료 후 아직 사용되지 않은 보유 바우처 내역을 안내해 드립니다.
+
+■ 보유 바우처: <span class="var-tag">#{바우처 수량}</span> (<span class="var-tag">#{사용 가능 총액}</span>원)
+■ 사용처: <span class="var-tag">#{사용매장명}</span> 외
+■ 유효기간: <span class="var-tag">#{만료일}</span>까지
+
+유효기간 만료 시 바우처 사용이 제한될 수 있으니, 기간 내에 제휴 매장을 방문하여 이용해 주시기 바랍니다.
+
+※ 본 메시지는 고객님의 바우처 보유 현황 및 유효기간 안내를 위해 발송되었습니다.</div>
+              <div class="kakao-btn-area">
+                <div class="kakao-action-btn">보유 바우처 확인하기</div>
+              </div>
+            </div>
+            <button class="copy-btn" onclick="copyKakaoCard(this)">템플릿 본문 복사</button>
+          </div>
+
+          <!-- 템플릿 3 -->
+          <div class="kakao-wrapper">
+            <div class="kakao-card">
+              <div class="kakao-header">
+                <span>알림톡 도착</span>
+                <span class="kakao-badge">강조표기형</span>
+              </div>
+              <div class="kakao-highlight">
+                <div class="kakao-highlight-sub">지역 알림 설정 안내</div>
+                <div class="kakao-highlight-title">주변 신규 매장 등록 안내</div>
+              </div>
+              <div class="kakao-body">안녕하세요, <span class="var-tag">#{매장명}</span> 사장님.
+설정하신 희망 지역(<span class="var-tag">#{행정동명}</span>)에 상호 바우처 교환이 가능한 신규 매장이 등록되어 안내해 드립니다.
+
+■ 지역: <span class="var-tag">#{행정동명}</span> 일대
+■ 신규 등록 업종: <span class="var-tag">#{업종카테고리}</span> 외 <span class="var-tag">#{신규매장수}</span>곳
+
+앱에 접속하시면 등록된 매장의 상세 정보와 교환 조건을 확인하실 수 있습니다.
+
+※ 본 메시지는 서비스 내 지역 알림 설정에 따라 발송되는 정보성 안내입니다.</div>
+              <div class="kakao-btn-area">
+                <div class="kakao-action-btn">내 주변 교환 가능 가게 확인하기</div>
+              </div>
+            </div>
+            <button class="copy-btn" onclick="copyKakaoCard(this)">템플릿 본문 복사</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 실무 적용 체크리스트 -->
+    <aside class="tips-box">
+      <h3 class="tips-title">💡 실무 적용 체크리스트</h3>
+      <ul class="tips-list">
+        <li><strong>알림톡 심사 팁:</strong> 템플릿 3번의 경우, 회원가입 또는 설정 화면에 <strong>'우리 동네 신규 매장 알림 수신'</strong> 체크박스(기본 체크 또는 선택 동의)를 두면 정보성 메시지로 인정받아 반려 없이 승인됩니다.</li>
+        <li><strong>인앱 팝업 노출 빈도:</strong> 사업자 정보 미입력자 대상 바텀시트는 사용자가 피로감을 느끼지 않도록 <strong>'오늘 하루 보지 않기'</strong> 옵션을 하단에 작게 배치하고, 앱 실행 1회당 1번만 노출하는 것을 권장합니다.</li>
+      </ul>
+    </aside>
+  </div>
+
+  <script>
+    function switchTab(targetId, btn) {
+      document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+
+      const panels = document.querySelectorAll('.tab-panel');
+      if (targetId === 'all') {
+        panels.forEach(p => p.classList.add('active'));
+      } else {
+        panels.forEach(p => {
+          if (p.id === targetId) p.classList.add('active');
+          else p.classList.remove('active');
+        });
+      }
+    }
+
+    function feedbackCopy(btn) {
+      const originalText = btn.innerText;
+      btn.innerText = '복사 완료!';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.innerText = originalText;
+        btn.classList.remove('copied');
+      }, 1500);
+    }
+
+    function copyTableText(btn) {
+      const cell = btn.closest('.copy-target');
+      const title = cell.querySelector('.msg-title').innerText.trim();
+      const body = cell.querySelector('.msg-body').innerText.trim();
+      const fullText = `[제목] ${title}
+[내용] ${body}`;
+      navigator.clipboard.writeText(fullText).then(() => feedbackCopy(btn));
+    }
+
+    function copyUICard(btn) {
+      const card = btn.closest('.ui-mockup-card');
+      const headline = card.querySelector('.ui-headline').innerText.trim();
+      const subtext = card.querySelector('.ui-subtext').innerText.trim();
+      const cta = card.querySelector('.ui-cta-btn').innerText.trim();
+      const fullText = `[헤드라인] ${headline}
+[서브텍스트] ${subtext}
+[버튼] ${cta}`;
+      navigator.clipboard.writeText(fullText).then(() => feedbackCopy(btn));
+    }
+
+    function copyKakaoCard(btn) {
+      const wrapper = btn.closest('.kakao-wrapper');
+      const title = wrapper.querySelector('.kakao-highlight-title').innerText.trim();
+      const body = wrapper.querySelector('.kakao-body').innerText.trim();
+      const btnText = wrapper.querySelector('.kakao-action-btn').innerText.trim();
+      const fullText = `[강조표기] ${title}
+
+${body}
+
+[버튼] ${btnText}`;
+      navigator.clipboard.writeText(fullText).then(() => feedbackCopy(btn));
+    }
+  </script>
+</body>
+</html>
