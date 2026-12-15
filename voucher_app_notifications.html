@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>골목사장 앱 알림 문구 가이드</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --primary: #4CBA2A;
+      --primary-dark: #2C8A1D;
+      --primary-light: #EEF8EB;
+      --bg-color: #F7F9FA;
+      --card-bg: #FFFFFF;
+      --text-main: #1E293B;
+      --text-sub: #64748B;
+      --border-color: #E2E8F0;
+      --accent-blue: #3B82F6;
+      --accent-blue-bg: #EFF6FF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: white;
+      padding: 36px 40px;
+      border-radius: 16px;
+      margin-bottom: 32px;
+      box-shadow: 0 10px 25px -5px rgba(44, 138, 29, 0.25);
+    }
+
+    header .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      letter-spacing: 0.5px;
+    }
+
+    header h1 {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      letter-spacing: -0.5px;
+    }
+
+    header p {
+      font-size: 15px;
+      opacity: 0.92;
+      max-width: 720px;
+    }
+
+    .section-card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 28px;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.03);
+    }
+
+    .section-header {
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid var(--bg-color);
+    }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .section-title .num-badge {
+      background: var(--primary);
+      color: white;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .section-desc {
+      font-size: 14.5px;
+      color: var(--text-sub);
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 14.5px;
+    }
+
+    thead th {
+      background-color: #F8FAFC;
+      color: var(--text-sub);
+      font-weight: 600;
+      padding: 14px 16px;
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 16px;
+      border-bottom: 1px solid var(--border-color);
+      vertical-align: top;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background-color: #FAFCFB;
+    }
+
+    .col-no {
+      width: 50px;
+      text-align: center;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .col-point {
+      width: 160px;
+    }
+
+    .point-tag {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 600;
+      font-size: 13px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 4px;
+    }
+
+    .point-sub {
+      display: block;
+      font-size: 12.5px;
+      color: var(--text-sub);
+    }
+
+    .col-title {
+      width: 260px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .col-body {
+      color: #334155;
+    }
+
+    .copy-btn {
+      margin-top: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #F1F5F9;
+      border: 1px solid #CBD5E1;
+      color: #475569;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .copy-btn:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: white;
+    }
+
+    .copy-btn.copied {
+      background: var(--primary-dark);
+      border-color: var(--primary-dark);
+      color: white;
+    }
+
+    .tips-box {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 28px 32px;
+      border: 1px solid var(--border-color);
+      border-left: 5px solid var(--primary);
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.03);
+    }
+
+    .tips-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tips-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .tips-list li {
+      position: relative;
+      padding-left: 20px;
+      font-size: 14.5px;
+      color: #334155;
+    }
+
+    .tips-list li::before {
+      content: "•";
+      color: var(--primary);
+      font-weight: bold;
+      font-size: 18px;
+      position: absolute;
+      left: 0;
+      top: -2px;
+    }
+
+    .code-pill {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 13.5px;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        padding: 28px 24px;
+      }
+      .section-card {
+        padding: 20px;
+      }
+      thead {
+        display: none;
+      }
+      tbody tr {
+        display: block;
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        margin-bottom: 16px;
+        padding: 12px;
+      }
+      tbody td {
+        display: block;
+        width: 100% !important;
+        padding: 6px 8px;
+        border-bottom: none;
+        text-align: left !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <span class="badge">APP NOTIFICATION COPY GUIDE</span>
+      <h1>상호 바우처 교환 플랫폼 알림 문구 가이드</h1>
+      <p>자영업자 및 소상공인 사장님을 대상으로 <strong>실질적 이익(매출·비용 절감)</strong>, <strong>손실 회피(혜택 소멸 방지)</strong>, <strong>간편함(짧은 소요 시간)</strong>을 강조한 인앱 팝업·푸시·알림톡 카피 모음입니다.</p>
+    </header>
+
+    <!-- 섹션 1 -->
+    <section class="section-card">
+      <div class="section-header">
+        <h2 class="section-title"><span class="num-badge">1</span> 바우처 교환·사용 후 일정 시일이 지난 이용자</h2>
+        <p class="section-desc">이미 서비스의 가치를 경험한 그룹으로, <strong>새로운 교환 기회</strong>와 <strong>보유 바우처의 활용</strong>에 초점을 맞추어 재방문과 재교환을 유도합니다.</p>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th style="text-align: center;">No.</th>
+              <th>소구 포인트</th>
+              <th>알림 제목 (헤드라인)</th>
+              <th>본문 문구 (CTA 포함)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-no">1</td>
+              <td class="col-point">
+                <span class="point-tag">신규 매칭 제안</span>
+                <span class="point-sub">기회 강조</span>
+              </td>
+              <td class="col-title">사장님 가게와 딱 맞는 새로운 교환 제안이 도착했어요!</td>
+              <td class="col-body">
+                지난 교환 이후 우리 동네 새로운 매장들이 합류했어요. 지금 내 바우처로 교환할 수 있는 주변 매장을 확인해 보세요.
+                <br><button class="copy-btn" onclick="copyRow(this)">문구 복사</button>
+              </td>
+            </tr>
+            <tr>
+              <td class="col-no">2</td>
+              <td class="col-point">
+                <span class="point-tag">비용 절감 환기</span>
+                <span class="point-sub">실리 강조</span>
+              </td>
+              <td class="col-title">이번 주 필요한 물품·서비스, 현금 대신 바우처로 해결하세요</td>
+              <td class="col-body">
+                지난번 바우처 교환으로 아끼신 비용, 기억하시죠? 오늘도 현금 지출 없이 우리 매장 바우처로 필요한 혜택을 챙겨보세요.
+                <br><button class="copy-btn" onclick="copyRow(this)">문구 복사</button>
+              </td>
+            </tr>
+            <tr>
+              <td class="col-no">3</td>
+              <td class="col-point">
+                <span class="point-tag">휴면/리마인드</span>
+                <span class="point-sub">안부 + 행동 유도</span>
+              </td>
+              <td class="col-title">사장님, 바우처 교환하신 지 벌써 2주가 지났어요</td>
+              <td class="col-body">
+                아직 우리 동네 사장님들이 사장님의 바우처를 기다리고 있어요. 지금 접속해서 새로운 상호 교환을 시작해 볼까요?
+                <br><button class="copy-btn" onclick="copyRow(this)">문구 복사</button>
+              </td>
+            </tr>
+            <tr>
+              <td class="col-no">4</td>
+              <td class="col-point">
+                <span class="point-tag">보유 바우처 알림</span>
+                <span class="point-sub">손실 회피</span>
+              </td>
+              <td class="col-title">잠자고 있는 보유 바우처, 잊지 않으셨죠?</td>
+              <td class="col-body">
+                교환해 두신 바우처가 사용을 기다리고 있어요! 유효기간이 지나기 전에 제휴 매장에서 알뜰하게 사용해 보세요.
+                <br><button class="copy-btn" onclick="copyRow(this)">문구 복사</button>
+              </td>
+            </tr>
+            <tr>
+              <td class="col-no">5</td>
+              <td class="col-point">
+                <span class="point-tag">연쇄 교환 유도</span>
+                <span class="point-sub">관계 확장</span>
+              </td>
+              <td class="col-title">지난번 교환했던 사장님과 한 번 더 거래해 보세요</td>
+              <td class="col-body">
+                만족스러웠던 이전 교환, 단골 파트너로 이어가 보세요. 내 바우처를 한 번 더 등록하고 주변 매장과 혜택을 나눠보세요.
+                <br><button class="copy-btn" onclick="copyRow(this)">문구 복사</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 섹션 2 -->
+    <section class="section-card">
+      <div class="section-header">
+        <h2 class="section-title"><span class="num-badge">2</span> 가입 후 사업자 정보 미입력 이용자</h2>
+        <p class="section-desc">가입 직후 인증 절차 부담으로 멈춰 있는 그룹으로, <strong>혜택 미수령 손실</strong>과 <strong>1분 내 완료되는 간편함</strong>을 동시에 전달해 온보딩을 완료시킵니다.</p>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th style="text-align: center;">No.</th>
+              <th>소구 포인트</th>
+              <th>알림 제목 (헤드라인)</th>
+              <th>본문 문구 (CTA 포함)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-no">1</td>
+              <td class="col-point">
+                <span class="point-tag">초간편 강조</span>
+                <span class="point-sub">허들 낮추기</span>
+              </td>
+              <td class="col-title">사장님, 딱 1분만 투자하면 우리 동네 바우처를 쓸 수 있어요!</td>
+              <td class="col-body">
+                회원가입은 완료되었지만 마지막 단계가 남았어요. 사업자 정보만 간단히 입력하고 현금처럼 쓰는 바우처 교환을 시작하세요.
+                <br><button class="copy-btn" onclick="copyRow(this)">문구 복사</button>
+              </td>
+            </tr>
+            <tr>
+              <td class="col-no">2</td>
+              <td class="col-point">
+                <span class="point-tag">손실 회피</span>
+                <span class="point-sub">혜택 놓침 방지</span>
+              </td>
+              <td class="col-title">지금 우리 동네 사장님들이 바우처 교환을 기다리고 있어요</td>
+              <td class="col-body">
+                사업자 인증이 완료되지 않아 교환 제안을 받지 못하고 있어요. 지금 정보를 입력하고 주변 매장들과 상호 교환을 시작해 보세요.
+                <br><button class="copy-btn" onclick="copyRow(this)">문구 복사</button>
+              </td>
+            </tr>
+            <tr>
+              <td class="col-no">3</td>
+              <td class="col-point">
+                <span class="point-tag">직관적 행동 유도</span>
+                <span class="point-sub">체크리스트 느낌</span>
+              </td>
+              <td class="col-title">[미완료] 사업자 정보 입력하고 첫 바우처 등록하기</td>
+              <td class="col-body">
+                90% 완료되었어요! 사업자 번호만 입력하면 내 가게 바우처를 발행하고 다른 가게 바우처와 바로 교환할 수 있습니다.
+                <br><button class="copy-btn" onclick="copyRow(this)">문구 복사</button>
+              </td>
+            </tr>
+            <tr>
+              <td class="col-no">4</td>
+              <td class="col-point">
+                <span class="point-tag">신뢰/안전 강조</span>
+                <span class="point-sub">심리적 장벽 해소</span>
+              </td>
+              <td class="col-title">믿을 수 있는 사장님들과의 안전한 거래를 위한 마지막 단계!</td>
+              <td class="col-body">
+                실제 사업자 확인을 거쳐야만 상호 바우처 교환이 가능해요. 지금 간편 인증을 마치고 검증된 동네 사장님들과 거래해 보세요.
+                <br><button class="copy-btn" onclick="copyRow(this)">문구 복사</button>
+              </td>
+            </tr>
+            <tr>
+              <td class="col-no">5</td>
+              <td class="col-point">
+                <span class="point-tag">구체적 이득 제시</span>
+                <span class="point-sub">매출·홍보 효과</span>
+              </td>
+              <td class="col-title">우리 가게 홍보와 비용 절감, 사업자 등록 한 번으로 시작하세요</td>
+              <td class="col-body">
+                사업자 정보를 입력하시면 주변 사장님들에게 우리 매장이 노출됩니다. 지금 등록하고 첫 번째 바우처 교환 혜택을 경험해 보세요.
+                <br><button class="copy-btn" onclick="copyRow(this)">문구 복사</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 발송 팁 -->
+    <aside class="tips-box">
+      <h3 class="tips-title">💡 발송 채널별 활용 팁</h3>
+      <ul class="tips-list">
+        <li>
+          <strong>인앱 팝업 / 바텀시트 (사업자 미입력자 대상):</strong> 앱 실행 직후 띄우는 인앱 메시지는 문구를 더 짧게 줄이고, 버튼 텍스트를 <span class="code-pill">[1분 만에 사업자 등록하기]</span>처럼 구체적인 소요 시간과 행동이 드러나게 설정하면 클릭률이 높아집니다.
+        </li>
+        <li>
+          <strong>카카오 알림톡 / 앱 푸시 (휴면·경과자 대상):</strong> 발송 시점은 자영업자분들이 비교적 한숨 돌리는 <strong>오후 2시~4시(브레이크 타임)</strong> 또는 <strong>오후 9시 이후(마감 시간대)</strong>에 발송하는 것이 오픈율에 유리합니다.
+        </li>
+      </ul>
+    </aside>
+  </div>
+
+  <script>
+    function copyRow(btn) {
+      const row = btn.closest('tr');
+      const title = row.querySelector('.col-title').innerText.trim();
+      const bodyClone = row.querySelector('.col-body').cloneNode(true);
+      const buttonInClone = bodyClone.querySelector('button');
+      if (buttonInClone) buttonInClone.remove();
+      const bodyText = bodyClone.innerText.trim();
+
+      const fullText = `[제목] ${title}
+[내용] ${bodyText}`;
+      navigator.clipboard.writeText(fullText).then(() => {
+        const originalText = btn.innerText;
+        btn.innerText = '복사 완료!';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.innerText = originalText;
+          btn.classList.remove('copied');
+        }, 1500);
+      });
+    }
+  </script>
+</body>
+</html>
